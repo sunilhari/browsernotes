@@ -15,17 +15,16 @@
   onMount(async () => {
     await loadAll();
     const $notes = get(notes);
-    const $folders = get(folders);
 
-    if ($notes.length === 0 && $folders.length === 0) {
-      // First run — create welcome note and open it
+    const hasVisited = localStorage.getItem('notes-initialized');
+    if (!hasVisited && $notes.length === 0) {
+      // Genuine first visit — show welcome note
+      localStorage.setItem('notes-initialized', '1');
       await createWelcomeNote();
       const created = get(notes);
-      if (created.length > 0) {
-        activeNoteId.set(created[0].id);
-      }
+      if (created.length > 0) activeNoteId.set(created[0].id);
     } else {
-      // Return to most recently updated note
+      // Return to most recently updated note (may be none if user deleted all)
       const latest = [...$notes].sort((a, b) => b.updatedAt - a.updatedAt)[0];
       if (latest) activeNoteId.set(latest.id);
     }
