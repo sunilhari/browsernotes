@@ -56,6 +56,12 @@ class DB {
 
 const db = new DB();
 
+// Reset the singleton's cached connection — used by tests to get a fresh DB
+export function _resetDB() {
+  db._ready = null;
+  db._db = null;
+}
+
 // ── Sync stores from DB ───────────────────────────────
 export async function loadAll() {
   const [f, n] = await Promise.all([db.getAll('folders'), db.getAll('notes')]);

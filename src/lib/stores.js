@@ -5,7 +5,11 @@ export const notes       = writable([]);
 export const activeNoteId = writable(null);
 // view store kept for potential future use
 export const view        = writable('preview');
-export const theme       = writable(localStorage.getItem('notes-theme') || 'dark');
+function readStorage(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
+export const theme       = writable(readStorage('notes-theme') || 'dark');
 export const sidebarOpen = writable(true);
 export const openFolders = writable(new Set());
 export const searchQuery = writable('');
