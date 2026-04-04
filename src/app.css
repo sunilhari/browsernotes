@@ -1,0 +1,54 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #app { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── CSS Variables ── */
+:root {
+  --bg:          #0a0a0a;
+  --sidebar-bg:  #111111;
+  --surface:     #1a1a1a;
+  --surface-2:   #222222;
+  --border:      #2e2e2e;
+  --text:        #f0f0f0;
+  --text-2:      #999999;
+  --text-3:      #555555;
+  --accent:      #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.07);
+  --success:     #6dba8a;
+  --danger:      #cc5555;
+  --warn:        #cc8844;
+  --radius:      8px;
+  --sidebar-w:   256px;
+}
+
+[data-theme="light"] {
+  --bg:          #ffffff;
+  --sidebar-bg:  #f7f7f7;
+  --surface:     #ffffff;
+  --surface-2:   #eeeeee;
+  --border:      #e0e0e0;
+  --text:        #0a0a0a;
+  --text-2:      #555555;
+  --text-3:      #999999;
+  --accent:      #000000;
+  --accent-soft: rgba(0, 0, 0, 0.06);
+  --success:     #2a7a4a;
+  --danger:      #cc3333;
+  --warn:        #aa6622;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ── Highlight.js override ── */
+pre code.hljs { padding: 0; }
