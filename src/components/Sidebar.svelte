@@ -111,6 +111,28 @@
     <FolderTree parentId={null} depth={0} />
   </div>
 
+  <!-- Feedback footer -->
+  <div class="sidebar-footer">
+    <a
+      class="feedback-link"
+      href="https://github.com/sunilhari/browsernotes/issues/new"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Report a bug or request a feature on GitHub"
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      Report an issue
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:0.5">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    </a>
+  </div>
+
   <!-- resize handle -->
   <!-- svelte-ignore a11y-no-static-element-interactions -->
   <div class="resize-handle" on:mousedown={onResizeStart}></div>
@@ -254,4 +276,23 @@
   }
   .resize-handle:hover,
   .resize-handle:active { background: var(--accent); opacity: 0.5; }
+
+  .sidebar-footer {
+    padding: 6px 10px 10px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .feedback-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 8px;
+    border-radius: 7px;
+    color: var(--text-3);
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .feedback-link:hover { background: var(--surface); color: var(--text-2); }
 </style>
